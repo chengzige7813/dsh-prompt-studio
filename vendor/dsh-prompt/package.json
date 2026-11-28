@@ -1,0 +1,151 @@
+{
+  "name": "dsh-prompt",
+  "version": "0.4.41",
+  "description": "DSH prompt 工具箱：预制 + 自定义 prompt 模板，点击即插入当前对话输入框（v1 常规模式 + v1.1 智能模式悬浮卡） | Prompt toolbox for DeepSeek Harness: preset + custom prompt templates, one-click insert into the conversation.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "prompt",
+    "prompts",
+    "templates",
+    "prompt-templates",
+    "preset-prompts",
+    "ai",
+    "llm",
+    "toolbox"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "event-list.dsh-prompt.json",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:client": "tsdown",
+    "build:client:merge": "tsdown --config tsdown.merge.config.ts",
+    "prepare": "npm run build",
+    "verify:self-check": "dsh-verify self-check",
+    "verify:self-check:json": "dsh-verify self-check --json",
+    "check:lib-sync": "node scripts/check-lib-sync.mjs",
+    "check:modal": "node scripts/check-modal.mjs",
+    "check:issue-14": "node scripts/check-issue-14.mjs",
+    "check:bottom-up": "node scripts/check-bottom-up.mjs",
+    "check:bilingual-134": "node scripts/check-bilingual-134.mjs",
+    "check:locale-137": "node scripts/check-locale-137.mjs",
+    "check:log-shape": "node scripts/check-log-shape.mjs",
+    "check:host-deps": "node scripts/check-host-deps.mjs",
+    "check:color-scale-156": "node scripts/check-color-scale-156.mjs",
+    "check:issue-176": "node scripts/repro/test-issue-176.cjs",
+    "check:issue-178": "node scripts/repro/test-issue-178.cjs",
+    "check:issue-181": "node scripts/check-issue-181.mjs",
+    "check:issue-179": "node scripts/repro/test-issue-179.cjs",
+    "check:issue-182": "node scripts/repro/test-issue-182.cjs",
+    "check:real-gate": "node scripts/check-real-gate.mjs --selftest && node scripts/check-real-gate.mjs",
+    "check:real-contract": "node scripts/real/harness/contract/selftest.mjs",
+    "check:real-fixture": "node scripts/real/harness/fixture/selftest.mjs",
+    "check:real-observe": "node scripts/real/harness/observe/selftest.mjs",
+    "check:real-hooks": "node scripts/check-real-hooks.mjs --selftest && node scripts/check-real-hooks.mjs",
+    "check:real-report": "node scripts/real/harness/report/selftest.mjs",
+    "check:real-diff": "node scripts/real/harness/diff/selftest.mjs",
+    "check:real-method": "node scripts/check-real-method.mjs --selftest && node scripts/check-real-method.mjs",
+    "check:target-tree": "node scripts/check-target-tree.mjs --expect=target",
+    "check": "npm run typecheck && npm run check:lib-sync && npm run check:modal && npm run check:issue-14 && npm run check:bottom-up && npm run check:bilingual-134 && npm run check:locale-137 && npm run check:log-shape && npm run check:host-deps && npm run check:color-scale-156 && npm run check:issue-176 && npm run check:issue-178 && npm run check:issue-181 && npm run check:issue-179 && npm run test:hover-tip && npm run check:issue-182 && npm run check:real-gate && npm run check:real-contract && npm run check:real-fixture && npm run check:real-observe && npm run check:real-hooks && npm run check:real-report && npm run check:real-diff && npm run check:real-method && npm run check:target-tree",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "real:smoke": "node scripts/real/run.mjs --suite smoke",
+    "real:undo-group": "node scripts/real/run.mjs --suite undo-group --fixture undo-group",
+    "real:trigger": "node scripts/real/run.mjs --suite trigger --fixture trigger-hover",
+    "test:lib-sync": "node scripts/check-lib-sync.mjs",
+    "test:modal": "node scripts/check-modal.mjs",
+    "test:issue-14": "node scripts/check-issue-14.mjs",
+    "test:issue-20": "node scripts/repro/test-issue-20.cjs",
+    "test:issue-20-host": "node scripts/repro/test-issue-20-host.cjs",
+    "test:issue-21": "node scripts/repro/test-issue-21.cjs",
+    "test:bottom-up": "node scripts/check-bottom-up.mjs",
+    "test:issue-23": "node scripts/repro/test-issue-23.cjs",
+    "test:issue-34": "node scripts/repro/test-issue-34.cjs",
+    "test:issue-35": "node scripts/repro/test-issue-35.cjs",
+    "test:issue-31": "node scripts/repro/test-issue-31.cjs",
+    "test:host-deps": "node scripts/check-host-deps.mjs",
+    "test:log": "node scripts/check-log-shape.mjs",
+    "test:issue-56": "node scripts/repro/test-issue-56.cjs",
+    "test:issue-61": "node scripts/repro/test-issue-61.cjs",
+    "test:issue-71": "node scripts/repro/test-issue-71.cjs",
+    "test:issue-74": "node scripts/repro/test-issue-74.cjs",
+    "test:issue-77": "node scripts/repro/test-issue-77.cjs",
+    "test:issue-59": "node scripts/repro/test-issue-59.cjs",
+    "test:issue-112": "node scripts/repro/test-issue-112.cjs",
+    "test:issue-144": "node scripts/repro/test-issue-144.cjs",
+    "test:issue-145": "node scripts/repro/test-issue-145.cjs",
+    "test": "npm run test:lib-sync && npm run test:modal && npm run test:issue-14",
+    "test:issue-137": "node scripts/check-locale-137.mjs",
+    "test:issue-141": "node scripts/repro/test-issue-141.cjs",
+    "test:issue-134-gate": "node scripts/check-bilingual-134.mjs",
+    "test:issue-142": "node scripts/repro/test-issue-142.cjs",
+    "test:issue-147": "node scripts/check-host-deps.mjs",
+    "test:issue-149": "node scripts/repro/test-issue-149.cjs",
+    "test:issue-156": "node scripts/check-color-scale-156.mjs",
+    "test:issue-158": "node scripts/repro/test-issue-158.cjs",
+    "test:issue-165": "node scripts/repro/test-issue-165.cjs",
+    "test:issue-176": "node scripts/repro/test-issue-176.cjs",
+    "test:issue-178": "node scripts/repro/test-issue-178.cjs",
+    "test:issue-179": "node scripts/repro/test-issue-179.cjs",
+    "test:hover-tip": "node scripts/repro/test-hover-tip.cjs",
+    "test:issue-181": "node scripts/check-issue-181.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    },
+    "engines": {
+      "dsh": ">=0.2.0-rc.2"
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-storage-domain": "^0.2.0-rc.2",
+    "@types/node": "^26.5.0",
+    "dsh-featherhunter-plugin-base": "0.1.8",
+    "esbuild": "^0.28.2",
+    "marked": "^18.0.9",
+    "react": "^18.3.1",
+    "react-test-renderer": "^18.3.1",
+    "tsdown": "^0.22.14",
+    "typescript": "^5.9.3",
+    "unrun": "^0.3.1"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FeatherHunter/dsh-prompt.git"
+  },
+  "dependencies": {
+    "dsh-log": "^0.3.4",
+    "zod": "^4.5.4"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-storage-domain": ">=0.2.0-rc.2"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-storage-domain": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "methods": [
+    "cancel",
+    "config/get",
+    "config/set",
+    "enhance",
+    "enhance/progress",
+    "logs/last",
+    "models/autochain",
+    "models/current",
+    "models/list",
+    "models/resolve",
+    "models/stats",
+    "models/test",
+    "template/default",
+    "voice/correct",
+    "voice/status"
+  ]
+}

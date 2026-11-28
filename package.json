@@ -1,0 +1,82 @@
+{
+  "name": "dsh-prompt-studio",
+  "version": "1.0.0",
+  "description": "一键改进你的提示词,并把语音输入变干净。",
+  "main": "lib/index.mjs",
+  "type": "commonjs",
+  "license": "Apache-2.0",
+  "files": [
+    "lib",
+    "plugin-host.js",
+    "cordis.patch.yml",
+    "NOTICE",
+    "README.md",
+    "README.en.md",
+    "vendor/dsh-prompt/lib/index.js",
+    "vendor/dsh-prompt/lib/log/index.js",
+    "vendor/dsh-prompt/lib/log/gate.js",
+    "vendor/dsh-prompt/package.json",
+    "vendor/dsh-prompt/event-list.dsh-prompt.json",
+    "vendor/dsh-prompt/LICENSE"
+  ],
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./client": "./lib/client.cjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build:vendor": "node scripts/build-vendor.mjs",
+    "build:client-merge": "node scripts/build-vendor.mjs",
+    "build:host": "node scripts/build-host.mjs",
+    "gate": "node scripts/gate.mjs",
+    "verify:enhance": "node scripts/enhance-verify.mjs",
+    "quality": "node scripts/quality-baseline.mjs",
+    "build:client": "node scripts/build-client.mjs",
+    "build": "node scripts/build-vendor.mjs && node scripts/build-host.mjs && node scripts/build-client.mjs",
+    "test": "node --test test/client-enhance-flow.test.cjs test/client-apply-regression.test.cjs test/client-dead-surface.test.cjs test/lib.test.cjs test/sys.test.cjs test/maintain.test.cjs test/protocol.test.cjs test/observability.test.cjs test/bundle-smoke.test.cjs test/config-persist.test.cjs test/voice-persist.test.cjs test/platform-service.test.cjs test/rpc-guard.test.cjs test/rpc-contract.test.cjs test/rpc-registry-contract.test.cjs test/state-semantics-audit.test.cjs test/quality-baseline.test.cjs test/quality-live.test.cjs test/gate-shell-decl-consistency.cjs test/gate-chain-attribution.test.cjs test/gate-exit.test.cjs test/gate-gap-locks.test.cjs test/contract-surface-locks.test.cjs test/dead-code-lib-gate.test.cjs test/ring-state.test.cjs test/p0-stop-bleed.test.cjs test/official-bridge.test.cjs test/vad-silence.test.cjs test/filler.test.cjs test/correction-step.test.cjs test/correction-guard.test.cjs test/correction-status.test.cjs test/correction-misfire.test.cjs test/governance-landing-locks.test.cjs test/voice-text-audit.test.cjs test/voice-text-position.test.cjs test/chunk-contract-per-file.test.cjs test/layout-geometry-lock.test.cjs test/test-inventory.test.cjs test/declaration-lock.test.cjs test/mutation-ref-lock.test.cjs test/split-cross-rings.test.cjs test/contracts.test.cjs test/ui-freeze.test.cjs test/voice-postprocess-plan.test.cjs test/module-bundler.test.cjs test/result-status.test.cjs test/enhance-result.test.cjs test/enhance-stages.test.cjs test/ui-state.test.cjs test/voice-config-contract.test.cjs test/host-pure-module.test.cjs test/client-filler-module.test.cjs test/host-models-module.test.cjs test/host-models-constants-sync.test.cjs test/package-lock-identity.test.cjs test/host-sandbox-eval.test.cjs test/client-sandbox-load.test.cjs test/release-tarball-load.test.cjs test/enhance-pipeline.test.cjs test/host-enhance-pipeline-module.test.cjs test/host-correction-switch.test.cjs test/host-enhance-result-module.test.cjs test/client-correction-state-module.test.cjs test/client-correction-state-product.test.cjs test/client-result-status.test.cjs test/host-diagnostics-module.test.cjs test/host-correction-runner.test.cjs test/host-enhance-runtime.test.cjs test/host-enhance-analyze.test.cjs test/host-enhance-assemble.test.cjs test/host-enhance-generation.test.cjs test/host-enhance-commit.test.cjs test/host-enhance-retrieve.test.cjs test/host-models-rpc.test.cjs test/template-rpc.test.cjs test/context-runtime.test.cjs test/host-app-residue.test.cjs test/client-model-helpers-module.test.cjs test/client-constants-module.test.cjs test/client-state-module.test.cjs test/client-helpers-module.test.cjs test/client-i18n-module.test.cjs test/client-styles-module.test.cjs test/client-navigation-components-module.test.cjs test/client-model-settings-components-module.test.cjs test/client-voice-state-module.test.cjs test/client-settings-tabs-module.test.cjs test/client-enhance-settings-components-module.test.cjs test/host-enhance-handlers-module.test.cjs test/voice-dictionary.test.cjs test/client-single-registration-lock.test.cjs test/pack-contract-lock.test.cjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-locale": ">=0.1.0-rc.6",
+    "@deepseek-ai/dsh-client-runtime": ">=0.1.0-rc.6",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.0-rc.6"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "prompt-enhancer",
+    "voice-input"
+  ],
+  "dependencies": {
+    "dsh-log": "^0.3.4",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "rolldown": "1.2.4",
+    "tsdown": "0.22.14"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chengzige7813/dsh-prompt-studio.git"
+  },
+  "homepage": "https://github.com/chengzige7813/dsh-prompt-studio#readme",
+  "bugs": {
+    "url": "https://github.com/chengzige7813/dsh-prompt-studio/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.1"
+  }
+}

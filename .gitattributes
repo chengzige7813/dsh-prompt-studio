@@ -1,0 +1,52 @@
+# 行尾与二进制契约(跨机一致性的唯一事实源)
+#
+# 为什么需要本文件:同一棵工作树在 Windows git(autocrlf=true)与 WSL/Linux git(未设)
+#   下会以不同规则解读行尾,导致 git status 误报大量"改动"。判据 =「diff 增删行数相等」
+#   +「--ignore-cr-at-eol 后差异归零」。
+# 形态:文本面统一检出为 LF;二进制件显式声明 binary,禁止任何行尾转换(否则字节被改写 ⇒ 产物损坏)。
+# 门禁:S-8(scripts/arch-claims.mjs)机检这些声明是否覆盖仓内实际出现的二进制扩展名。
+
+# 默认:文本自动识别 + 检出为 LF
+* text=auto eol=lf
+
+# 显式固化源文件与文档类型(与上一条冗余,但让"这些必须是 LF"可被 grep 到,
+# 且不受未来 * 规则调整影响)
+*.ts    text eol=lf
+*.tsx   text eol=lf
+*.mjs   text eol=lf
+*.js    text eol=lf
+*.cjs   text eol=lf
+*.json  text eol=lf
+*.jsonl text eol=lf
+*.md    text eol=lf
+*.css   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+
+# PowerShell 脚本:本仓当前为 LF 且实测可用,固定之
+*.ps1   text eol=lf
+
+# 二进制件:禁止任何行尾转换
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.pdf   binary
+*.zip   binary
+*.gz    binary
+*.tgz   binary
+*.woff  binary
+*.woff2 binary
+*.m4a   binary
+*.mp3   binary
+*.mp4   binary
+*.wav   binary
+*.map   text eol=lf
+
+# 例外:*.txt 按文本处理会弄坏含 NUL 的抓取日志;
+# git 的 text=auto 本会把含 NUL 者判为二进制,这里显式收窄。
+*.txt   text=auto
